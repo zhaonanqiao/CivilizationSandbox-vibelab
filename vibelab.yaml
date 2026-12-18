@@ -1,0 +1,43 @@
+# PICO Vibe Lab release configuration
+app:
+  id: "7720364603741503526"
+  name: 文明沙盒
+  slogan: 把河谷村落搬进房间，观察村民生活与天气流转
+  description: |
+    【PICO Space Program 参赛作品】《文明沙盒》是一款混合现实沙盒游戏。让山丘、湖泊和村庄出现在房间里，近距离观察村民耕种、搭建和守卫家园。你还可以从 PC 网页俯瞰河谷，调整地形与天气，看看一场雨会给村庄带来怎样的变化。
+  tags:
+    - vibelab_server_vibe_app_tag_casual_puzzle
+  category: game
+  icon: assets/icon.jpg
+  landscape: assets/landscape.jpg
+  detail_images:
+    - assets/detail-1.jpg
+    - assets/detail-2.jpg
+    - assets/detail-3.jpg
+    - assets/detail-4.jpg
+    - assets/detail-5.jpg
+  videos: []
+
+version:
+  name: V1.0.0
+  notes: |
+    首次发布 V1.0.0：
+    - 新增房间混合现实沙盘：在真实房间中生成并观察河谷聚落、村民与动植物；
+    - 支持手势捏合与视线交互，可塑形地形、注水、播撒天气并控制时间；
+    - 支持体素建造与蓝图印章，可搭建房屋并编辑方块；
+    - 支持聚落模拟、生物行为与天气变化（降雨、云层、雷电）；
+    - 新增非主要手手背菜单按钮，可在设置中开关；
+    - 支持 PC 孪生视图与世界存档恢复。
+
+build:
+  repo_url: https://github.com/zhaonanqiao/CivilizationSandbox-vibelab
+  repo_visibility: private
+  tech_stack: unity
+  ai_tool: Cursor
+  ai_model: deepseek-flash
+  features:
+    - mixed_reality
+    - hand_tracking
+    - eye_tracking
+    - controller_support
+  teammates: []
