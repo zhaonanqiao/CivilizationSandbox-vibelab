@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "processor_revision": "il2cpp-prebuild-v6",
-  "il2cpp_so_sha256": "339fd21dbb360e285512b96f2b4416aa99dc4c7cd1ddc8491366eedf73587004",
-  "global_metadata_sha256": "80f178223335dab10ced9fbebde398fbbdea77e2baedf20dc4ccc17aaf52296d",
+  "il2cpp_so_sha256": "13fb796b69dd8faa0f5c5945e88b363a650905e7723810aedbbfba2d014b2497",
+  "global_metadata_sha256": "719f59923d844b2cbce5bcf7b20d69336ca1d68cedaf7862732edce23a531023",
   "unity_version": "6000.3.27f1",
   "unity_template_version": "23",
   "ndk_version": "27.2.12479018",
@@ -17,7 +17,7 @@
     },
     {
       "name": "libil2cpp.so",
-      "sha256": "339fd21dbb360e285512b96f2b4416aa99dc4c7cd1ddc8491366eedf73587004"
+      "sha256": "13fb796b69dd8faa0f5c5945e88b363a650905e7723810aedbbfba2d014b2497"
     },
     {
       "name": "libmain.so",
@@ -37,7 +37,7 @@
     },
     {
       "name": "libunity.so",
-      "sha256": "366d7c098d8954ba03094a4dafd776ad3cf425d82fb7499a3cdb26a015487134"
+      "sha256": "e7054d987175ab4d8cf4f81194ad36bcbfb98d6cf9c398715968c7799ea2a4cc"
     },
     {
       "name": "libUnityOpenXR.so",
@@ -48,5 +48,5 @@
       "sha256": "db1caa9675ab47bce260c3219de0f98ea6d169549152e7f315587aca25259742"
     }
   ],
-  "generated_at": "2026-12-18T03:00:20.686678+00:00"
+  "generated_at": "2026-12-19T08:07:40.024348+00:00"
 }

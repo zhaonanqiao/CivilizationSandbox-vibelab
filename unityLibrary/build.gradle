@@ -17,7 +17,9 @@ dependencies {
 
 android {
     namespace "com.unity3d.player"
-    ndkPath "D:/Unity/6000.3.27f1/Editor/Data/PlaybackEngines/AndroidPlayer/NDK"
+    if (System.getenv("ANDROID_NDK_HOME")) {
+        ndkPath System.getenv("ANDROID_NDK_HOME")
+    }
     ndkVersion "27.2.12479018"
     compileSdk 36
     buildToolsVersion "36.0.0"

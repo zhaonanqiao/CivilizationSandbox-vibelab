@@ -19,19 +19,16 @@ app:
   videos: []
 
 version:
-  name: V1.0.0
+  name: V1.0.1
   notes: |
-    首次发布 V1.0.0：
-    - 新增房间混合现实沙盘：在真实房间中生成并观察河谷聚落、村民与动植物；
-    - 支持手势捏合与视线交互，可塑形地形、注水、播撒天气并控制时间；
-    - 支持体素建造与蓝图印章，可搭建房屋并编辑方块；
-    - 支持聚落模拟、生物行为与天气变化（降雨、云层、雷电）；
-    - 新增非主要手手背菜单按钮，可在设置中开关；
-    - 支持 PC 孪生视图与世界存档恢复。
+    - 修复下挖地形后草木与建筑悬空的问题。
+    - 修复手背菜单关闭时捏合误触世界工具的问题。
+    - 修正左右手的手背按钮朝向。
+    - 修复房间与存档原点不同导致的生物放置和元素交互偏移。
 
 build:
   repo_url: https://github.com/zhaonanqiao/CivilizationSandbox-vibelab
-  repo_visibility: private
+  repo_visibility: public
   tech_stack: unity
   ai_tool: Cursor
   ai_model: deepseek-flash
