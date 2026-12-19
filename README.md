@@ -33,13 +33,22 @@ APK 面向 ARM64，最低 Android API 29，需要兼容的 PICO XR 运行环境�
 | [.vibelab-prebuilt.json](.vibelab-prebuilt.json) | 预编译库和元数据的校验信息 |
 | [vibelab.yaml](vibelab.yaml) | 应用与版本资料，平台上传素材另行管理 |
 
-准备 JDK 17、Gradle 9.3.1、Android SDK Platform 36、Build Tools 36.0.0 和 NDK 27.2.12479018。设置 `JAVA_HOME` 和 `ANDROID_HOME`，将 Gradle 加入 `PATH`。如果使用 Unity 自带的 NDK，可将 `ANDROID_NDK_HOME` 指向该目录。仓库未包含 Gradle Wrapper 启动脚本。
+本仓库使用系统 Gradle。请从 `main` 构建，最初的 `v1.0.1` 标签尚未包含 Vibe Lab 构建兼容修复。
+
+| 构建环境 | Gradle | Android Gradle Plugin |
+| --- | --- | --- |
+| Vibe Lab 云端 | 8.11.1 | 8.10.0 |
+| Unity 原始导出环境 | 9.3.1 | 9.1.1 |
+
+[settings.gradle](settings.gradle) 仅在 Gradle 8.11.1 下为应用和库模块选择兼容插件。重新导出 Unity 工程时请保留这段配置。云端缺少 `gradlew` 时会直接执行系统 Gradle，单独修改 `gradle-wrapper.properties` 不会切换版本。
+
+准备 JDK 17、上表中的 Gradle、Android SDK Platform 36、Build Tools 36.0.0、NDK 27.2.12479018 和 CMake 3.22.1。设置 `JAVA_HOME` 和 `ANDROID_HOME`，将 Gradle 加入 `PATH`。如果使用 Unity 自带的 NDK，可将 `ANDROID_NDK_HOME` 指向该目录。仓库未包含 Gradle Wrapper 启动脚本。
 
 ```sh
 git clone https://github.com/zhaonanqiao/CivilizationSandbox-vibelab.git
 cd CivilizationSandbox-vibelab
-git checkout v1.0.1
-gradle :launcher:assembleRelease
+gradle --version
+gradle assembleRelease --no-parallel --max-workers=2 --no-configuration-cache -x lintVitalRelease
 ```
 
 构建会跳过 IL2CPP 重编译。输出为 `launcher/build/outputs/apk/release/launcher-release.apk`。请配套使用同一版本的原生库、游戏资源和元数据。

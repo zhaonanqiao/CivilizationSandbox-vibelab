@@ -1,4 +1,16 @@
 pluginManagement {
+    // Vibe Lab runs the exported Unity project with system Gradle 8.11.1.
+    // Keep Unity's declared AGP for the original Gradle 9.3.1 toolchain.
+    resolutionStrategy {
+        eachPlugin {
+            if (gradle.gradleVersion == '8.11.1' &&
+                requested.id.id in ['com.android.application', 'com.android.library'] &&
+                requested.version == '9.1.1') {
+                useVersion '8.10.0'
+            }
+        }
+    }
+
     repositories {
         gradlePluginPortal()
         google()
