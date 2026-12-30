@@ -8,6 +8,7 @@ app:
   tags:
     - vibelab_server_vibe_app_tag_casual_puzzle
   category: game
+  # 公开配置沿用本地素材占位路径。平台保留已发布的图片、视频和团队信息。
   icon: assets/icon.jpg
   landscape: assets/landscape.jpg
   detail_images:
@@ -19,12 +20,12 @@ app:
   videos: []
 
 version:
-  name: V1.0.1
-  notes: |
-    - 修复下挖地形后草木与建筑悬空的问题。
-    - 修复手背菜单关闭时捏合误触世界工具的问题。
-    - 修正左右手的手背按钮朝向。
-    - 修复房间与存档原点不同导致的生物放置和元素交互偏移。
+  name: v1.5.0
+  notes: |-
+    - 新增「神眼关注」，一次跟随一位居民，查看更丰富的想法与生平经历。
+    - 改进水体深浅与鱼群生态，村民会避水选址、按需架桥，并修缮受损建筑。
+    - 改进视线预览、捏合确认和手指射线回退，减少从系统界面返回后的误触。
+    - 优化房间重定位与手动校准，改进 PC 与 PICO 的世界同步和断线恢复。
 
 build:
   repo_url: https://github.com/zhaonanqiao/CivilizationSandbox-vibelab
@@ -33,8 +34,6 @@ build:
   ai_tool: Cursor
   ai_model: deepseek-flash
   features:
-    - mixed_reality
     - hand_tracking
     - eye_tracking
-    - controller_support
-  teammates: []
+    - mixed_reality

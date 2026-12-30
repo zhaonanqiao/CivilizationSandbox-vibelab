@@ -49,6 +49,7 @@ public final class NativePages {
                 root.setBackground(shape(0xff121c2b, 12, 0xff475668));
                 String page = state.getString("page");
                 if ("worlds".equals(page)) worlds(state);
+                else if ("ground".equals(page) || "area".equals(page)) ground(state);
                 else settings(state, "sizes".equals(page));
                 root.measure(View.MeasureSpec.makeMeasureSpec(WIDTH, View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(pageHeight, View.MeasureSpec.EXACTLY));
@@ -177,6 +178,44 @@ public final class NativePages {
             36, pageHeight - 143, 928, 104, !busy);
     }
 
+    // 栏位和可用操作与 Unity 面板共用。不可用的操作没有触摸区域。
+    private void brushButton(int id, String title, int x, int count, boolean busy) {
+        String caption = title + "   ·   " + count + " 笔";
+        if (count > 0 && !busy) button(id, caption, x, 346, 450, 90, false);
+        else label(caption, x, 346, 450, 90, 28, MUTED, Gravity.CENTER);
+    }
+
+    private void ground(JSONObject state) throws Exception {
+        pageHeight = 770;
+        boolean area = "area".equals(state.optString("page"));
+        label(area ? "地形工具" : "重扫地基", 44, 24, 360, 78, 44, WHITE, Gravity.LEFT);
+        label(state.optString("hint"), 414, 28, 416, 68, 28, MUTED, Gravity.RIGHT);
+        button(0, "×", 874, 22, 86, 86, false);
+        JSONArray lines = state.getJSONArray("values");
+        int pages = state.optInt("groundPages"), page = state.optInt("groundPage");
+        boolean details = pages > 1 && page > 0;
+        for (int i = 0; i < Math.min(lines.length(), 6); ++i) {
+            boolean heading = i == 0 || (details && i == 3);
+            label(lines.optString(i,""), 51, 114 + 55*i, 904, 54, heading ? 32 : 28,
+                heading ? WHITE : (details && i%3 == 2 ? AQUA : MUTED), Gravity.LEFT);
+        }
+        if (area && state.optBoolean("brushHistory", false)) {
+            boolean busy = state.optBoolean("brushBusy", false);
+            brushButton(85, "撤销", 40, state.optInt("brushUndo"), busy);
+            brushButton(86, "重做", 510, state.optInt("brushRedo"), busy);
+        }
+        label(state.optString("status"), 48, 462, 904, 67, 27, 0xffffc28a, Gravity.LEFT);
+        if (pages > 1 && page > 0) button(26, "上一页", 40, 548, 248, 72, false);
+        if (page+1 < pages) button(27, "下一页", 712, 548, 248, 72, false);
+        if (pages > 1) label(page == 0 ? "重置与保留" : "落位清单",
+            300, 548, 400, 72, 27, MUTED, Gravity.CENTER);
+        if (area && state.optBoolean("canResetArea", false)) button(83, "恢复全区", 40, 548, 920, 72, false);
+        String back = state.optString("groundBack", "");
+        if (!back.isEmpty()) button(28, back, 40, 644, 450, 88, false);
+        int action = state.optInt("groundAction",0);
+        if (area ? action == 82 || action == 84 : action == 29 || action == 80) button(action, state.optString("groundButton"), 510, 644, 450, 88, true);
+    }
+
     private void settings(JSONObject s, boolean sizes) throws Exception {
         pageHeight = 770;
         label(sizes ? "生物体型" : "设置", 44, 24, 360, 78, 44, WHITE, Gravity.LEFT);
@@ -200,8 +239,12 @@ public final class NativePages {
         } else {
             label("当前世界", 48, 133, 186, 65, 29, MUTED, Gravity.LEFT);
             label(s.optString("world"), 242, 133, 710, 65, 30, WHITE, Gravity.RIGHT);
-            button(3, "切换世界", 40, 218, 450, 102, true);
-            button(5, "生物体型", 510, 218, 450, 102, false);
+            boolean changed = s.optBoolean("groundChanged", false);
+            boolean partial = s.optBoolean("partialArea", false);
+            button(3, "切换世界", 40, 218, 218, 102, !changed && !partial);
+            button(25, changed ? "地基有变化" : "重扫地基", 274, 218, 218, 102, changed);
+            button(81, partial ? "地形 · 局部" : "地形工具", 508, 218, 218, 102, partial);
+            button(5, "生物体型", 742, 218, 218, 102, false);
             boolean calibrate = s.optBoolean("canCalibrate", false);
             button(18, s.optString("handLabel", "惯用手 · 右手"), 40, 338, calibrate ? 450 : 920, 84, false);
             if (calibrate) button(23, "校准房间", 510, 338, 450, 84, false);
